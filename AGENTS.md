@@ -74,7 +74,7 @@ flowchart LR
 | `console/` | The lifecycle console, a Databricks App (AppKit, React). `server/console/routes.ts` is its API, `config/queries/` its warehouse queries, `client/src/pages/` its pages |
 | `src/hearth_governance/` | Mask functions, the catalog grant and column tags, run by the `hearth-daily` job around the pipeline |
 | `docs/evidence/` | Run output committed as text: deploys, checks, pipeline runs |
-| `README.md` | Written in phase 4. Business outcome first, then architecture, run evidence, decisions and how AI was used |
+| `README.md` | For reviewers. Business outcome first, then value, architecture with proof per layer, trade-offs, how AI was used, limits and how to run it |
 
 Decisions are recorded only in `docs/build-log.md`. Don't copy them elsewhere.
 
@@ -148,14 +148,15 @@ Internal details (workspace URL, resource IDs, FE Bar scoring and rules, interna
 - [x] Full test run from raw files to the app (drip day, `hearth-daily` in 11.3 minutes, console serving the new plan)
 
 ### Phase 4, narrative, evidence and first submit (11/17 to 11/23)
-- [ ] README
+- [x] README (11/18)
 - [ ] Deck (PDF)
 - [ ] Submission answers: business challenge, how Databricks addresses it, AI tools and trade-offs, outcomes and impact
-- [ ] Move `CLAUDE.local.md` out of the folder before picking it in the submission form
+- [ ] Upload a clean `git clone`, not this working folder. It also holds `CLAUDE.local.md`, `.local/denylist.txt`, `.databricks/` (the Genie space id) and build output
 - [ ] First submission by about 11/21
 
 ### Phase 5, demo and resubmits (11/24 to 11/30)
 - [ ] Rerun the generator in full mode a day or two before the demo, then full-refresh the pipeline, so Genie's "last week" has data. Leave yesterday for a live drip run
+- [ ] Before the demo, open the console and look up a new member so the `hearth-lapse` endpoint is warm (about 30 seconds from cold), and check the Lakebase branch isn't archived
 - [ ] Rehearse tell-show-tell with the deck open, and show the whole build, not just the app and Genie
 - [ ] Practice the objections below
 - [ ] Run the live roleplay, read the feedback, resubmit as needed
@@ -206,6 +207,7 @@ Things that cost time on this build. The build log has the full story; this list
 - `ai_query`'s `modelParameters` must be a constant. To compare settings, make separate calls.
 - Haiku 5.5 through `ai_query` rejects `temperature` and both JSON response formats. Its reasoning tokens count toward `max_tokens`: at 300, about half the calls returned an empty result with no error. Use `max_tokens` 1000 with `reasoning_effort` `low`.
 - `ai_decide`'s boolean question type is spelled `noul` in the docs, and that's what works.
+- An idle Lakebase branch is archived after a while, and its synced tables then show offline under `databricks database get-synced-database-table`. Reading the branch with `databricks postgres get-branch` brought it back to `READY` (11/18). Check status with `databricks postgres get-synced-table synced_tables/<catalog>.<schema>.<table>`.
 - The `febar_lakebase` catalog on the shared metastore belongs to someone else's workspace. Ours is `hearth_lakebase`.
 - `CREATE CATALOG` for Lakebase comes from an FEVM metastore grant (use case `lakebase`, up to 5 days). Ask before requesting one. Catalogs and syncs keep working after it expires.
 - Account groups need a workspace assignment (`/api/2.0/preview/permissionassignments/principals/{id}`, `USER`) before workspace object permissions accept them. UC grants work without it.

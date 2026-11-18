@@ -366,3 +366,25 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 
 **Prompts that shaped the work**
 - "Did you update the local docs with progress and everything?"
+
+## 2026-11-18 · Health check and the README
+
+**What happened**
+- The CLI login had expired, and Katie logged in again.
+- Checked the build after 13 idle days. The console was running and `hearth-lapse` was ready on version 5. Both Lakebase branches had been archived for being idle, and `databricks database get-synced-database-table` showed both synced tables offline. Reading the `dev` branch brought it back to `READY`, and `databricks postgres get-synced-table` then showed both tables online. The console API check passed against Lakebase. The first live score took 34 seconds, a cold start after scale to zero.
+- The FEVM `CREATE CATALOG` grant was revoked on 11/9, as planned. Nothing needs it, because the catalog already exists.
+- Measured the cost to run from `system.billing.usage`, at list price. The hour with two `hearth-daily` runs and a drip run cost about $12, so a daily run is about $6 or less. Most of it is the SQL warehouse and the copy models. On idle days the always-on console costs $11.39 a day, and everything else costs cents.
+- Wrote `README.md`. It covers the business problem and the KPIs from the backtest, the value estimates, the architecture with code and evidence for each layer, the six trade-offs, how AI was used, limits, and how to run it.
+
+**Decisions**
+
+| Decision | Choice | Why |
+|---|---|---|
+| Value math | At Hearth's synthetic size, scaled from the 13-day backtest to a month, with each assumption named | The comebacks and opt-outs are measured. The 1% conversion, $35.55 blended price and 3 months kept are assumptions Hearth would replace, so the README labels them that way |
+| Comparison | The picker against the blast on the same member-days | It's the decision the VP of Growth faces. The oracle row shows how much is left on the table |
+| Run instructions | Two passes, in the order the build was stood up | The bundle looks up the sync pipelines and the Genie Agent, which don't exist on a new workspace |
+| Submission folder | A clean `git clone` | The working folder also holds the private notes, the denylist and the bundle's local state with the Genie space id |
+
+**Prompts that shaped the work**
+- "What else do I need to do to complete the FE Bar? I think the Lakebase thing expired."
+- "Let's get started."
