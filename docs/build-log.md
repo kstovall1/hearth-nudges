@@ -394,14 +394,18 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 **What happened**
 - Wrote the four submission answers in `docs/submission.md`, from the README's numbers.
 - Health check. The console and endpoint were up. The Lakebase branch was archived again, and the first real connection from the console API check woke it, with both synced tables back online.
-- Built the deck as one HTML file, `docs/deck/deck.html`, and printed it to `hearth-nudges-deck.pdf` with headless Chrome. It has 11 slides, covering the problem, who it's for, the solution, the six layers, results, value, trust, trade-offs, how AI was used, and limits. I checked every page as an image for overflow.
+- Built the deck as one HTML file, `docs/deck/deck.html`, and printed it to `hearth-nudges-deck.pdf` with headless Chrome. I checked every page as an image for overflow.
+- Katie asked why the deck had a "How I used AI" slide. The FE Bar spec says the deck is for the business audience, leads with the business outcome, and frames value for the executive sponsor and the domain owner. I had mixed in reviewer material. Rebuilt it as 8 slides (title, the outcome, today's problem, how it works for Hearth, results in Growth's KPIs, value, a Platform Engineering slide with latency, freshness and PII, and proposed next steps), plus backup slides for trust, trade-offs and limits. How AI was used stays in the README and `docs/submission.md`, which answers the form's separate questions.
 
 **Decisions**
 
 | Decision | Choice | Why |
 |---|---|---|
 | Deck format | HTML printed to PDF, kept in the repo | The form needs a PDF, and the source stays reviewable and easy to change in git |
-| Deck order | Problem and value before architecture | The VP of Growth decides on outcomes. The architecture slide is for the Platform Engineering questions |
+| Deck audience | Hearth's VP of Growth and Director of Platform Engineering, not the reviewers | The spec scores the deck as a customer presentation. Build details and how AI was used are answered in the form and the README |
+| Deck order | The outcome on slide 2, then the problem, then how it works | The spec asks the deck to lead with the business outcome |
+| Trade-offs and limits | Backup slides | Ready if Platform Engineering pushes, without taking time from the value story |
 
 **Prompts that shaped the work**
 - "I need to finish my FE Bar requirements today. What else do I need to do?"
+- "Why did you include a slide on how I used AI and other things in the presentation deck?" then "There is another questionnaire that has those questions so keep those on a separate sheet."
