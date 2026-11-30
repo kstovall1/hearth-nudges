@@ -393,6 +393,7 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 
 **What happened**
 - Wrote the four submission answers in `docs/submission.md`, from the README's numbers.
+- Health check. The console and endpoint were up. The Lakebase branch was archived again, and the first real connection from the console API check woke it, with both synced tables back online.
 - Built the deck as one HTML file, `docs/deck/deck.html`, and printed it to `hearth-nudges-deck.pdf` with headless Chrome. It has 11 slides, covering the problem, who it's for, the solution, the six layers, results, value, trust, trade-offs, how AI was used, and limits. I checked every page as an image for overflow.
 
 **Decisions**
