@@ -58,6 +58,20 @@ const FILTERS: { key: string; title: string }[] = [
   { key: 'tenure_group', title: 'Tenure' },
 ];
 
+function Stat({ title, value, note }: { title: string; value: string; note: string }) {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardDescription>{title}</CardDescription>
+        <CardTitle className="text-3xl tabular-nums">{value}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-xs text-muted-foreground">{note}</p>
+      </CardContent>
+    </Card>
+  );
+}
+
 function ControlButtons({ row, onChange }: { row: NudgeRow; onChange: () => void }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -102,14 +116,25 @@ export function PlanPage() {
   return (
     <div className="space-y-6 w-full max-w-7xl mx-auto">
       <div>
-        <h2 className="text-2xl font-bold text-foreground">
-          {plan.data ? `Tomorrow: ${int(totals.sends - totals.paused)} pushes to ${pct((totals.sends - totals.paused) / Math.max(totals.sends + totals.holds, 1))} of reachable members, about ${int(totals.extra)} expected extra comebacks` : "Tomorrow's plan"}
-        </h2>
+        <h2 className="text-2xl font-bold text-foreground">Tomorrow&apos;s plan</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          A push is planned only when the extra comebacks we expect outweigh the risk that the member turns off
-          notifications. Pausing a nudge stops the notification service from sending it.
+          {totals.date ? `For ${totals.date}. ` : ''}A push is planned only when the extra comebacks we expect outweigh
+          the risk that the member turns off notifications. Pausing a nudge stops the notification service from sending it.
         </p>
       </div>
+
+      {plan.data && (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <Stat title="Pushes planned" value={int(totals.sends - totals.paused)} note="Across every nudge that isn't paused" />
+          <Stat
+            title="Share of reachable members"
+            value={pct((totals.sends - totals.paused) / Math.max(totals.sends + totals.holds, 1))}
+            note="Everyone else is held, for the reasons below"
+          />
+          <Stat title="Expected extra comebacks" value={int(totals.extra)} note="Within 3 days, beyond members who'd come back anyway" />
+          <Stat title="Paused" value={int(totals.paused)} note={totals.paused ? 'Pushes stopped by a marketer for this day' : 'No nudge is paused'} />
+        </div>
+      )}
 
       <Card>
         <CardHeader>

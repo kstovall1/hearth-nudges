@@ -431,3 +431,15 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 - "The overview tab reads like a static dashboard with takeaways statically coded into titles."
 - "What is a holdout? This isn't clear." then "Stop using the term holdout." The app, deck and talk track now say "members who got no push" instead.
 - "'Nudge test' is vague in the app." and "What even is uplift? We don't define this anywhere." The Overview now calls it Hearth's nudge experiment and explains how it works, and both pages define uplift with a worked example.
+
+## 2026-11-30 · Review of the talk track, deck and app together
+
+**What happened**
+- Reviewed the talk track, the deck and every console page side by side, and checked each demo step against the live data.
+- The live data caught four steps that would have failed in the demo. "New likes" was paused for 10/29 from earlier testing. `m_000001` is a hold, so its lookup shows no nudge or message, and the talk track now uses `m_072836`, a send with checked copy. The segment step showed 26 members because the plan defaults to sends only, so the talk track now sets Action to All, which shows about 640 high-risk free members aged 45+, of whom 26 get a push. And the copy step now uses a real failed message where Haiku left its drafting notes in the text. Tested through the API, the check fails it and passes the cleaned first line.
+- Tomorrow's plan and Copy review had the same problem as the Overview, with a takeaway sentence as the page title. Both now have a plain title. The plan page shows tiles for pushes planned, share of reachable members, expected extra comebacks and paused pushes.
+- The deck had jargon a business audience wouldn't follow, like "held-out", "backtest", "oracle" and "nudge test". Slides 2 to 6 now say it in plain words, and the next steps say "plan without sending" and "test in one market".
+- The talk track never showed slide 5, the results table. It now opens the value section.
+
+**Prompts that shaped the work**
+- "Review the entire talk track, deck to make sure they're useful and meet requirements and are aligned well. Then review the app entirely to make sure it meets requirements and is aligned with the presentation."

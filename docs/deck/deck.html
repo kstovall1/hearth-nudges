@@ -59,19 +59,19 @@
 <section class="slide">
   <div class="kicker">The outcome</div>
   <h2>6x the members back, with fewer pushes and fewer opt-outs</h2>
-  <p class="lede">Compared with the current blast on the same members and days, tested on held-out data.</p>
+  <p class="lede">Tested against the current blast, on the same members over the same two weeks.</p>
   <div class="grid g4">
     <div class="card stat"><div class="n">6.1x</div><div class="l">extra members back within 72 hours</div><div class="s">5,075 against 833</div></div>
     <div class="card stat"><div class="n">61%</div><div class="l">fewer opt-outs</div><div class="s">1,219 against 3,135 estimated</div></div>
     <div class="card stat"><div class="n">26%</div><div class="l">fewer pushes sent</div><div class="s">89,774 against 122,113</div></div>
-    <div class="card stat"><div class="n">~$10K</div><div class="l">a month in retained revenue, for ~$525 a month to run</div><div class="s">estimate, assumptions on slide 6</div></div>
+    <div class="card stat"><div class="n">~$10K</div><div class="l">a month in retained revenue, for ~$525 a month to run</div><div class="s">estimate, how we got there on slide 6</div></div>
   </div>
   <div class="grid g3" style="margin-top:0.3in">
     <div class="card"><h3>For Growth</h3><p>More lapsing members come back, and reach stops shrinking.</p></div>
     <div class="card"><h3>For marketers</h3><p>Segments in milliseconds instead of about a minute, on today's data.</p></div>
     <div class="card"><h3>For Platform Engineering</h3><p>The notification service reads each decision in 3 ms. No reverse ETL to run.</p></div>
   </div>
-  <div class="foot"><span>Hearth Nudges</span><span>Backtest 10/15 to 10/27, 122,113 member-days</span></div>
+  <div class="foot"><span>Hearth Nudges</span><span>Tested 10/15 to 10/27, 122,113 member-days</span></div>
 </section>
 
 <section class="slide">
@@ -84,7 +84,7 @@
     <div class="card stat"><div class="n">6:00</div><div class="l">local send time for a quarter of members</div><div class="s">one send time for everyone</div></div>
     <div class="card stat"><div class="n">~60 s</div><div class="l">per segment query, on segments copied overnight</div><div class="s">stale before the campaign goes out</div></div>
   </div>
-  <p class="note">Hearth's own randomized nudge test already shows the way out. Some nudges bring members back, some do nothing and some backfire, depending on who gets them.</p>
+  <p class="note">Hearth's nudge experiment already shows the way out. Members who have been away a few days get a random nudge, and a random 15% get nothing. Comparing the two shows that some nudges bring members back, some do nothing and some backfire, depending on who gets them.</p>
   <div class="foot"><span>Hearth Nudges</span><span></span></div>
 </section>
 
@@ -94,7 +94,7 @@
   <p class="lede">Whether to nudge, which nudge, when, and with what words. Marketers see tomorrow's plan before anything is sent.</p>
   <div class="grid g4">
     <div class="card"><h3>Whether</h3><p>Predicts who is about to go quiet. Holds members likely back anyway, active in the last 2 days, or nudged in the last 3.</p></div>
-    <div class="card"><h3>Which</h3><p>Picks the nudge that brings back the most members like this one, net of the opt-outs it risks. Learned from Hearth's own test.</p></div>
+    <div class="card"><h3>Which</h3><p>Picks the nudge that brings back the most members like this one, net of the opt-outs it risks. Learned from Hearth's nudge experiment.</p></div>
     <div class="card"><h3>When</h3><p>The member's own usual hour, between 08:00 and 22:00 local. No more 6:00 pushes.</p></div>
     <div class="card"><h3>What words</h3><p>One line written for the nudge, then checked for personal details, sensitive traits, false claims and pressure before it can be sent.</p></div>
   </div>
@@ -109,7 +109,7 @@
 <section class="slide">
   <div class="kicker">Results</div>
   <h2>Better on every KPI Growth tracks</h2>
-  <p class="lede">Backtest on held-out days 10/15 to 10/27, with rules learned only from earlier data. Same 122,113 member-days for both.</p>
+  <p class="lede">We built the rules only from data before 10/15, then tested them on 10/15 to 10/27, two weeks they hadn't seen. Both approaches are scored on the same members on the same days.</p>
   <table>
     <tr><th>KPI</th><th style="text-align:right">Blast today</th><th style="text-align:right">Fewer, better nudges</th><th style="text-align:right">Change</th></tr>
     <tr><td>Extra members back within 72 hours</td><td class="num">833</td><td class="num">5,075</td><td class="num good">6.1x</td></tr>
@@ -118,14 +118,14 @@
     <tr><td>Estimated opt-outs</td><td class="num">3,135</td><td class="num">1,219</td><td class="num good">61% fewer</td></tr>
     <tr><td>Share of the best possible result</td><td class="num"></td><td class="num">88%</td><td class="num"></td></tr>
   </table>
-  <p class="note">"Best possible" is an oracle that knows the true effect of every nudge on every member. Paid conversion follows. Free members who come back and get a match upgrade within 14 days at 3.0%, against 0.6% for returners without one.</p>
+  <p class="note">"Best possible" is what we'd get if we knew exactly how every member responds to every nudge. Paid conversion follows. Free members who come back and get a match upgrade within 14 days at 3.0%, against 0.6% for returners without one.</p>
   <div class="foot"><span>Hearth Nudges</span><span>docs/evidence/picker-backtest.txt</span></div>
 </section>
 
 <section class="slide">
   <div class="kicker">What it's worth <span class="tag">Estimates</span></div>
   <h2>About $10,000 a month back, for about $525 a month</h2>
-  <p class="lede">At 75,000 members, scaled from the 13-day backtest to a month. Members back and opt-outs are measured. The rest are assumptions to replace with Hearth's own numbers.</p>
+  <p class="lede">At 75,000 members, scaled from the two-week test to a month. Members back and opt-outs come from testing the plan against the blast. Conversion and price come from Hearth's data, and months retained is a conservative starting point to check against Hearth's billing.</p>
   <table>
     <tr><th>Value</th><th>Estimate</th><th>How</th></tr>
     <tr><td><b>Retained revenue</b></td><td>~$10,000 / month</td><td>9,800 extra members back a month × 1% become paying × $35.55 blended plan price × 3 months kept</td></tr>
@@ -163,7 +163,7 @@
   <div class="kicker">Next steps <span class="tag">Proposed</span></div>
   <h2>Prove it on Hearth's members, then retire the blast</h2>
   <div class="grid g3" style="margin-top:0.3in">
-    <div class="card"><h3>1. Run in shadow</h3><p>Connect Hearth's real feeds and run the daily plan next to the blast, without sending. Compare who each would pick.</p></div>
+    <div class="card"><h3>1. Plan without sending</h3><p>Connect Hearth's real data and build tomorrow's plan every day, without sending anything. Compare who it picks with who the blast hits.</p></div>
     <div class="card"><h3>2. Test in one market</h3><p>Replace the blast for one market, and send nothing to a random group of members there. Compare members back, opt-outs and reach between the two.</p></div>
     <div class="card"><h3>3. Roll out</h3><p>Point the notification service at Lakebase for every market, retire the nightly reverse ETL, and move marketers to the console.</p></div>
   </div>
@@ -228,7 +228,7 @@
     <div class="card">
       <h3>Limits</h3>
       <ul>
-        <li>The data is synthetic with planted patterns, so the backtest shows the system finds them. A live test with a no-push group measures the real lift</li>
+        <li>The data is synthetic with planted patterns, so the backtest shows the system finds them. A test in one market, with a random group that gets no push, measures the effect on Hearth's own members</li>
         <li>The backtest scores with the planted effects, not observed sends</li>
         <li>Rules pick segments with a significance test. With 20 tests, one false positive is likely. An uplift model would replace them</li>
       </ul>

@@ -128,10 +128,9 @@ export function CopyPage() {
   return (
     <div className="space-y-6 w-full max-w-5xl mx-auto">
       <div>
-        <h2 className="text-2xl font-bold text-foreground">
-          {list.data ? `${int(count('needs_review'))} messages need a person, ${int(count('passed'))} passed the automatic check` : 'Copy review'}
-        </h2>
+        <h2 className="text-2xl font-bold text-foreground">Copy review</h2>
         <p className="text-sm text-muted-foreground mt-1">
+          {list.data ? `${int(count('needs_review'))} messages need a person and ${int(count('passed'))} passed the automatic check. ` : ''}
           Claude Haiku wrote each message from nudge facts only. OpenJev checked it for personal information, sensitive traits, unsupported claims, pressure, topic and tone.
           Messages that fail are never sent until someone approves a version that passes.
         </p>
