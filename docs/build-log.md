@@ -430,3 +430,4 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 - "There isn't even a member id input for the score brand new member."
 - "The overview tab reads like a static dashboard with takeaways statically coded into titles."
 - "What is a holdout? This isn't clear." then "Stop using the term holdout." The app, deck and talk track now say "members who got no push" instead.
+- "'Nudge test' is vague in the app." and "What even is uplift? We don't define this anywhere." The Overview now calls it Hearth's nudge experiment and explains how it works, and both pages define uplift with a worked example.

@@ -77,9 +77,13 @@ export function OverviewPage() {
       <div>
         <h2 className="text-2xl font-bold text-foreground">Campaign overview</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Push reach, opt-outs and nudge test results{through ? `, with data through ${day(through.decisions_through)}` : ''}.
-          The nudge test sends a random nudge to members who have been away, and sends nothing to a random group of them.
-          Comparing the two shows how many members came back because of the push.
+          Push reach, opt-outs and results from Hearth&apos;s nudge experiment
+          {through ? `, with data through ${day(through.decisions_through)}` : ''}.
+        </p>
+        <p className="text-sm text-muted-foreground mt-1">
+          How the experiment works. Alongside the weekly blast, members who have been away for 2 or more days get one
+          nudge, picked at random, at most once every 3 days. A random 15% of them get nothing instead. Comparing the two
+          groups shows how many members each nudge actually brings back.
         </p>
       </div>
 
@@ -99,11 +103,11 @@ export function OverviewPage() {
               delta={`${dec(summary.optLast / Math.max(summary.optPrior, 1), 1)}x the 4-week average of ${int(summary.optPrior)}`}
               deltaGood={summary.optLast <= summary.optPrior}
               note="Last full week against the 4 full weeks before it. reach_metrics" />
-            <Tile title="Extra returns from the nudge test" value={int(extraTotal)} unit="members"
+            <Tile title="Extra returns from the nudge experiment" value={int(extraTotal)} unit="members"
               delta="Members who came back because of a push, not ones who would have come back anyway" deltaGood={extraTotal > 0}
-              note={sourceNote('campaign_metrics, nudge test only,')} />
-            <Tile title="Opt-outs per push, blast against test" value={pct(byType.blast?.opt_out_rate, 2)} unit="blast"
-              delta={byType.nudge_test ? `${pct(byType.nudge_test.opt_out_rate, 2)} for the nudge test` : undefined}
+              note={sourceNote('campaign_metrics, experiment only,')} />
+            <Tile title="Opt-outs per push, blast vs experiment" value={pct(byType.blast?.opt_out_rate, 2)} unit="blast"
+              delta={byType.nudge_test ? `${pct(byType.nudge_test.opt_out_rate, 2)} for the experiment` : undefined}
               deltaGood={false} note={sourceNote('campaign_metrics')} />
           </>
         )}
@@ -161,10 +165,10 @@ export function OverviewPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle>Nudge test results</CardTitle>
+            <CardTitle>Nudge experiment results</CardTitle>
             <CardDescription>
-              Uplift is how many more percentage points of members came back within 72 hours with the push than similar
-              members who got no push.
+              Uplift is the difference in how many members came back within 3 days. If 30% of members who got the nudge
+              came back, and 25% of those who got nothing came back, the uplift is +5 points.
             </CardDescription>
           </CardHeader>
           <CardContent>

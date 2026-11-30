@@ -106,14 +106,19 @@ export function PlanPage() {
           {plan.data ? `Tomorrow: ${int(totals.sends - totals.paused)} pushes to ${pct((totals.sends - totals.paused) / Math.max(totals.sends + totals.holds, 1))} of reachable members, about ${int(totals.extra)} expected extra comebacks` : "Tomorrow's plan"}
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          The picker sends only where the estimated uplift of a nudge beats its opt-out risk. Pausing a nudge stops the notification service from sending it.
+          A push is planned only when the extra comebacks we expect outweigh the risk that the member turns off
+          notifications. Pausing a nudge stops the notification service from sending it.
         </p>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>Planned sends by nudge</CardTitle>
-          <CardDescription>For {totals.date ?? 'the next send day'}. Approve each nudge, or pause it for the day.</CardDescription>
+          <CardDescription>
+            For {totals.date ?? 'the next send day'}. Approve each nudge, or pause it for the day. Estimated uplift is how
+            many more of these members we expect back within 3 days because of the push, in percentage points, based on
+            the nudge experiment.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {plan.loading && !plan.data && <Loading rows={5} />}
