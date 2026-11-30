@@ -40,7 +40,7 @@ export function GeniePage() {
         <div>
           <h2 className="text-2xl font-bold text-foreground">Ask Genie about campaigns</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            The Hearth Campaigns Genie Agent answers from the governed metric views: returns against the holdout, opt-outs and reach, lapse risk by cohort, and the plan for tomorrow.
+            The Hearth Campaigns Genie Agent answers from the governed metric views: extra returns from each nudge, opt-outs and reach, lapse risk by cohort, and the plan for tomorrow.
           </p>
         </div>
         <div className="flex items-center gap-2">

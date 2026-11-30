@@ -429,4 +429,4 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 **Prompts that shaped the work**
 - "There isn't even a member id input for the score brand new member."
 - "The overview tab reads like a static dashboard with takeaways statically coded into titles."
-- "What is a holdout? This isn't clear."
+- "What is a holdout? This isn't clear." then "Stop using the term holdout." The app, deck and talk track now say "members who got no push" instead.

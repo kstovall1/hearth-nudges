@@ -78,8 +78,8 @@ export function OverviewPage() {
         <h2 className="text-2xl font-bold text-foreground">Campaign overview</h2>
         <p className="text-sm text-muted-foreground mt-1">
           Push reach, opt-outs and nudge test results{through ? `, with data through ${day(through.decisions_through)}` : ''}.
-          The nudge test sends a random nudge to members who have been away, and holds back a random group, the holdout,
-          who get no push. Comparing the two shows what each push actually added.
+          The nudge test sends a random nudge to members who have been away, and sends nothing to a random group of them.
+          Comparing the two shows how many members came back because of the push.
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export function OverviewPage() {
               deltaGood={summary.optLast <= summary.optPrior}
               note="Last full week against the 4 full weeks before it. reach_metrics" />
             <Tile title="Extra returns from the nudge test" value={int(extraTotal)} unit="members"
-              delta="Members who came back because of a push, beyond the holdout's return rate" deltaGood={extraTotal > 0}
+              delta="Members who came back because of a push, not ones who would have come back anyway" deltaGood={extraTotal > 0}
               note={sourceNote('campaign_metrics, nudge test only,')} />
             <Tile title="Opt-outs per push, blast against test" value={pct(byType.blast?.opt_out_rate, 2)} unit="blast"
               delta={byType.nudge_test ? `${pct(byType.nudge_test.opt_out_rate, 2)} for the nudge test` : undefined}
@@ -140,8 +140,8 @@ export function OverviewPage() {
           <CardHeader>
             <CardTitle>Extra returns by nudge</CardTitle>
             <CardDescription>
-              Members who came back within 72 hours because of the push, beyond the holdout&apos;s return rate. Whole test.
-              Negative means the push did harm.
+              How many more members came back within 72 hours because of the push, compared with similar members who got
+              no push. Whole test. Negative means the push did harm.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -151,7 +151,7 @@ export function OverviewPage() {
               <BarChart
                 data={effects.data.map((r) => ({ nudge: label(r.nudge_type), extra_returns: Math.round(Number(r.extra_returns)) }))}
                 xKey="nudge" yKey="extra_returns" orientation="horizontal" height={280} colorPalette="diverging"
-                ariaLabel="Extra returns vs holdout by nudge type" />
+                ariaLabel="Extra returns by nudge type" />
             )}
             <Source>{sourceNote('campaign_metrics')}</Source>
           </CardContent>
@@ -163,8 +163,8 @@ export function OverviewPage() {
           <CardHeader>
             <CardTitle>Nudge test results</CardTitle>
             <CardDescription>
-              Uplift is how many more percentage points of members came back within 72 hours with the push than without it
-              (the holdout).
+              Uplift is how many more percentage points of members came back within 72 hours with the push than similar
+              members who got no push.
             </CardDescription>
           </CardHeader>
           <CardContent>
