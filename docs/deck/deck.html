@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hearth Nudges</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1b2430; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.6in 0.75in; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+  .slide:last-child { page-break-after: auto; }
+  .foot { position: absolute; bottom: 0.3in; left: 0.75in; right: 0.75in; font-size: 10pt; color: #8a94a3; display: flex; justify-content: space-between; }
+  h1 { font-size: 40pt; margin: 0 0 0.2in; letter-spacing: -0.5px; }
+  h2 { font-size: 28pt; margin: 0 0 0.12in; letter-spacing: -0.3px; }
+  .kicker { font-size: 12pt; text-transform: uppercase; letter-spacing: 1.5px; color: #c4512b; font-weight: 700; margin-bottom: 0.1in; }
+  .lede { font-size: 16pt; color: #475263; margin: 0 0 0.35in; max-width: 11in; line-height: 1.35; }
+  p, li { font-size: 15pt; line-height: 1.4; }
+  ul { margin: 0; padding-left: 0.3in; }
+  li { margin-bottom: 0.08in; }
+  .grid { display: grid; gap: 0.25in; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .g4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .card { border: 1px solid #e2e6ec; border-radius: 10px; padding: 0.22in 0.25in; background: #fafbfc; }
+  .card h3 { font-size: 15pt; margin: 0 0 0.08in; }
+  .card p { font-size: 13pt; margin: 0; color: #3b4555; }
+  .stat .n { font-size: 38pt; font-weight: 800; color: #c4512b; line-height: 1.05; }
+  .stat .l { font-size: 13pt; color: #3b4555; margin-top: 0.06in; line-height: 1.3; }
+  .stat .s { font-size: 10.5pt; color: #8a94a3; margin-top: 0.06in; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5pt; }
+  th, td { text-align: left; padding: 0.09in 0.12in; border-bottom: 1px solid #e2e6ec; vertical-align: top; }
+  th { color: #6b7686; font-weight: 600; font-size: 11.5pt; text-transform: uppercase; letter-spacing: 0.5px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .good { color: #1d7a46; font-weight: 700; }
+  .note { font-size: 11.5pt; color: #6b7686; margin-top: 0.15in; }
+  .title { background: #1b2430; color: #fff; }
+  .title h1 { font-size: 56pt; margin-top: 1.6in; }
+  .title .lede { color: #c9d1dc; font-size: 20pt; }
+  .title .foot { color: #8a94a3; }
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.14in; align-items: stretch; margin-top: 0.1in; }
+  .box { border-radius: 10px; padding: 0.16in; color: #fff; font-size: 12pt; line-height: 1.3; position: relative; }
+  .box b { display: block; font-size: 14pt; margin-bottom: 0.06in; }
+  .b1 { background: #2f5d8a; } .b2 { background: #3a6f5a; } .b3 { background: #7a4f9a; }
+  .b4 { background: #9a5b2f; } .b5 { background: #c4512b; } .b6 { background: #3c4656; }
+  .arrow { text-align: center; font-size: 12pt; color: #6b7686; margin: 0.12in 0; }
+  .loop { margin-top: 0.22in; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.2in; }
+  .loop .card p { font-size: 12.5pt; }
+  .tag { display: inline-block; font-size: 10.5pt; background: #fde9e2; color: #9a3a1c; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <div class="kicker">FE Bar build · Hearth (fictional) · synthetic data</div>
+  <h1>Hearth Nudges</h1>
+  <p class="lede">The right re-engagement push, to the right member, at the right time, instead of a blast to everyone.</p>
+  <div class="foot"><span>Built on the Databricks Data Intelligence Platform</span><span>github.com/kstovall1/hearth-nudges</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>Hearth tripled its "we miss you" blast. Members left.</h2>
+  <p class="lede">The lifecycle team sends the same push to everyone through a third-party tool. To hit a reactivation goal, they tripled the weekly blast.</p>
+  <div class="grid g4">
+    <div class="card stat"><div class="n">2.6x</div><div class="l">weekly opt-outs after the blast tripled</div><div class="s">reactivations of members away 7+ days rose only 1.06x</div></div>
+    <div class="card stat"><div class="n">−27%</div><div class="l">reachable members in 60 days</div><div class="s">47,300 down to 34,400. Every opt-out is gone for good</div></div>
+    <div class="card stat"><div class="n">6:00</div><div class="l">local send time for a quarter of members</div><div class="s">one send time for everyone</div></div>
+    <div class="card stat"><div class="n">~60 s</div><div class="l">per segment query, on segments copied overnight</div><div class="s">stale before the campaign goes out</div></div>
+  </div>
+  <p class="note">Hearth already runs a small randomized nudge test with a holdout. It shows some nudges bring members back, some do nothing and some backfire, depending on who gets them.</p>
+  <div class="foot"><span>Hearth Nudges</span><span>Source: gold KPI tables, docs/evidence/</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Who this is for</div>
+  <h2>Two people, two different questions</h2>
+  <div class="grid g2" style="margin-top:0.3in">
+    <div class="card">
+      <h3>VP of Growth / Lifecycle</h3>
+      <ul>
+        <li>Bring back more lapsing members</li>
+        <li>Stop burning reach with opt-outs</li>
+        <li>Feed paid conversion, since returners who get a match upgrade at 3.0% against 0.6%</li>
+        <li>Know what it costs and when it pays back</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Director of Platform Engineering</h3>
+      <ul>
+        <li>The in-house notification service reads each decision fast</li>
+        <li>Fresh data every day, with no reverse ETL job to babysit</li>
+        <li>PII and sensitive attributes protected end to end</li>
+        <li>Fits the platform they're building, over plain Postgres</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Hearth Nudges</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h2>One decision per member, every day</h2>
+  <p class="lede">Whether to nudge, which nudge, when, and with what words. Written straight to Lakebase, where the notification service reads it by member ID.</p>
+  <div class="grid g4">
+    <div class="card"><h3>Whether</h3><p>A lapse model scores who is about to go quiet. Members likely back anyway, active in the last 2 days, or nudged in the last 72 hours are held.</p></div>
+    <div class="card"><h3>Which</h3><p>Rules built on the randomized test pick the nudge with the most uplift for the member's segment, net of the opt-out risk it adds.</p></div>
+    <div class="card"><h3>When</h3><p>The member's own usual session hour, kept to 08:00 to 22:00 local.</p></div>
+    <div class="card"><h3>What words</h3><p>Claude Haiku writes one line from nudge facts only. OpenJev checks it for PII, sensitive traits, false claims, pressure and tone.</p></div>
+  </div>
+  <p class="note">Marketers review tomorrow's plan in a lifecycle console, approve or pause a nudge, edit copy, and ask Genie how campaigns are doing.</p>
+  <div class="foot"><span>Hearth Nudges</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">How it works</div>
+  <h2>Six layers, one daily flow, 11.3 minutes end to end</h2>
+  <div class="flow">
+    <div class="box b1"><b>Lakeflow SDP</b>Auto Loader on 5 raw feeds. Bronze, silver, gold, with expectations and a quarantine table</div>
+    <div class="box b2"><b>Unity Catalog</b>Column masks on PII and sensitive traits, tags, grants in the bundle, lineage</div>
+    <div class="box b3"><b>ML</b>Lapse model in MLflow and the UC registry, batch scores, nudge and hour picker, live endpoint</div>
+    <div class="box b4"><b>GenAI</b><code>ai_query</code> with Haiku writes copy. <code>ai_decide</code> with OpenJev checks it</div>
+    <div class="box b5"><b>Lakebase</b>Synced next action and segments. Console approvals. The service reads by member ID</div>
+    <div class="box b6"><b>Genie + App</b>Genie on 4 metric views. Lifecycle console with plan, segments, copy review, lookup</div>
+  </div>
+  <div class="arrow">Raw files → pipeline → governed gold → scores and picks → checked copy → Lakebase → notification service and console → approvals back to Delta</div>
+  <div class="loop">
+    <div class="card"><h3>One job runs it</h3><p><code>hearth-daily</code>, 12 tasks, defined in a Databricks Asset Bundle. Safe to rerun.</p></div>
+    <div class="card"><h3>The loop closes</h3><p>Console approvals and pauses land in Lakebase, the service honors them, and the next run copies them back to Delta for Genie.</p></div>
+    <div class="card"><h3>Proof it ran</h3><p>Every layer has run output committed as text in <code>docs/evidence/</code>.</p></div>
+  </div>
+  <div class="foot"><span>Hearth Nudges</span><span>docs/evidence/full-run.txt</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Results</div>
+  <h2>More members back, with fewer pushes</h2>
+  <p class="lede">Backtest on held-out days 10/15 to 10/27, rules learned only from earlier data. Same 122,113 member-days for both.</p>
+  <table>
+    <tr><th>KPI</th><th style="text-align:right">Blast</th><th style="text-align:right">Picker</th><th style="text-align:right">Change</th></tr>
+    <tr><td>Extra comebacks within 72 hours</td><td class="num">833</td><td class="num">5,075</td><td class="num good">6.1x</td></tr>
+    <tr><td>Comebacks per 1,000 pushes</td><td class="num">6.8</td><td class="num">56.5</td><td class="num good">8.3x</td></tr>
+    <tr><td>Pushes sent</td><td class="num">122,113</td><td class="num">89,774</td><td class="num good">26% fewer</td></tr>
+    <tr><td>Estimated opt-outs</td><td class="num">3,135</td><td class="num">1,219</td><td class="num good">61% fewer</td></tr>
+    <tr><td>Share of an oracle that knows the true effects</td><td class="num"></td><td class="num">88%</td><td class="num"></td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:0.3in">
+    <div class="card stat"><div class="n" style="font-size:28pt">5 to 42 ms</div><div class="l">a segment in the console, against ~60 s</div></div>
+    <div class="card stat"><div class="n" style="font-size:28pt">3.1 ms p50</div><div class="l">next-action lookup by the service, in region (7.6 ms p95)</div></div>
+    <div class="card stat"><div class="n" style="font-size:28pt">0.726 AUC</div><div class="l">lapse model on a held-out week, against 0.650 for days since last session</div></div>
+  </div>
+  <div class="foot"><span>Hearth Nudges</span><span>docs/evidence/picker-backtest.txt, lakebase-serving.txt, console-api.txt</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">What it's worth <span class="tag">Estimates</span></div>
+  <h2>About $10,000 a month back, for about $525 a month</h2>
+  <p class="lede">At Hearth's size of 75,000 members, scaled from the 13-day backtest to a month. Comebacks and opt-outs are measured. The rest are assumptions Hearth would swap for its own.</p>
+  <table>
+    <tr><th>Value</th><th>Estimate</th><th>How</th></tr>
+    <tr><td><b>Retained revenue</b></td><td>~$10,000 / month</td><td>9,800 extra comebacks × 1% become paying × $35.55 blended plan price × 3 months kept</td></tr>
+    <tr><td><b>Protected reach</b></td><td>4,400 members / month</td><td>Opt-outs avoided. Each is worth 2 comebacks under Hearth's "value of reach" setting</td></tr>
+    <tr><td><b>Fewer pushes</b></td><td>75,000 / month</td><td>Fewer, better sends, and less volume through the messaging vendor</td></tr>
+    <tr><td><b>Platform savings</b></td><td>Hearth's numbers</td><td>Retires the nightly reverse ETL job and the vendor's segmenting</td></tr>
+    <tr><td><b>Cost to run</b></td><td>~$525 / month, list price</td><td>About $6 per daily run plus $11.40 a day for the always-on console. Measured from <code>system.billing.usage</code></td></tr>
+  </table>
+  <p class="note">The main business dial is value of reach, how many comebacks one opt-out costs. At 2 the picker sends to 74% of eligible members. At 3 it sends to 24%, with more comebacks per push but fewer in total.</p>
+  <div class="foot"><span>Hearth Nudges</span><span>README.md, "What it's worth"</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Trust</div>
+  <h2>PII stays protected, and nothing unchecked is sent</h2>
+  <div class="grid g2" style="margin-top:0.25in">
+    <div class="card">
+      <h3>Governance</h3>
+      <ul>
+        <li>Masks on names, contact details, gender and orientation. Outside the PII group, all 75,283 members show <code>***</code></li>
+        <li>The copy models never see PII. They get nudge type, metro and days away</li>
+        <li>Only non-PII tables sync to Lakebase, since it doesn't enforce UC masks</li>
+        <li>Genie reads aggregates from metric views, so member rows are out of reach by design</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Copy check</h3>
+      <ul>
+        <li>Measured before use. On 45 hand-written messages it passed 15 of 15 good and caught 29 of 30 bad</li>
+        <li>96.8% pass first time, 4,439 of 4,449 after one rewrite. The other 10 wait for a person</li>
+        <li>Edited copy in the console runs the same check on the server. A failing edit can't be approved</li>
+        <li>The service skipped 184 paused, 1 rejected and 7 unreviewed sends</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Hearth Nudges</span><span>docs/evidence/governance.txt, copy-judge-eval.txt, approvals-loop.txt</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Decisions</div>
+  <h2>The trade-offs behind the build</h2>
+  <table>
+    <tr><th style="width:30%">Choice</th><th>Why</th></tr>
+    <tr><td><b>Lakebase</b> over a cache</td><td>The next action stays a governed table. Single-digit ms, takes the console's writes, OAuth instead of a stored password</td></tr>
+    <tr><td><b>Batch scoring</b> over the endpoint at send time</td><td>The decision needs the whole day's data, and batch is cheaper. The endpoint covers brand-new members</td></tr>
+    <tr><td><b>SDP</b> over Jobs for ingestion</td><td>Incremental loads, expectations with counts, dependencies and lineage without hand-written plumbing</td></tr>
+    <tr><td><b>Rules</b> before an uplift model</td><td>Easy to explain and already 88% of the oracle. An uplift model only changes the picker step</td></tr>
+    <tr><td><b>Batch copy</b> over live copy</td><td>Every message is checked before it can reach Lakebase. Only the 13% picked for a send get one</td></tr>
+    <tr><td><b>Synced table</b> over direct writes</td><td>Delta stays the one source of truth. The sync started 46 seconds after the copy step</td></tr>
+  </table>
+  <div class="foot"><span>Hearth Nudges</span><span>docs/build-log.md has every decision and why</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">How I used AI</div>
+  <h2>AI wrote most of the code. I checked it against real output.</h2>
+  <div class="grid g2" style="margin-top:0.2in">
+    <div class="card">
+      <h3>Where it helped</h3>
+      <ul>
+        <li>Claude Code with Databricks skills wrote the pipeline, bundle, notebooks, console and evidence scripts</li>
+        <li>Tested platform features before designing around them, like <code>ai_decide</code> and account groups in grants</li>
+        <li>Debugged from real output, like a partial last day that skewed the labels</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Where I caught it</h3>
+      <ul>
+        <li>A subagent said its evidence was redacted. The file held 6 real values. I added a pre-commit leak check</li>
+        <li>A model gate of AUC 0.75 I set before seeing data. Replaced with beating the hand-written rule, honestly calibrated</li>
+        <li>Haiku came back empty on half its calls. Traced to hidden reasoning using up the token budget</li>
+        <li>A browser review caught a headline that overclaimed the cause of the reach drop</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">The problem, the data story, the business dials and every trade-off were my decisions. The build log records each session with the prompts that shaped it.</p>
+  <div class="foot"><span>Hearth Nudges</span><span>docs/build-log.md</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Limits and next steps</div>
+  <h2>What this proves, and what Hearth would do next</h2>
+  <div class="grid g2" style="margin-top:0.2in">
+    <div class="card">
+      <h3>Limits</h3>
+      <ul>
+        <li>The data is synthetic with planted patterns, so the backtest shows the system finds them</li>
+        <li>No uplift model yet. With 20 segment tests, one false positive is likely</li>
+        <li>The endpoint scales to zero, so the first call after idle takes about 30 seconds</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Next steps</h3>
+      <ul>
+        <li>Keep a live holdout in production to measure the real lift</li>
+        <li>Swap in Hearth's own conversion, price and retention for the value math</li>
+        <li>Add an uplift model in the picker step</li>
+        <li>Point the in-house notification service at Lakebase and retire the nightly reverse ETL</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Hearth Nudges</span><span>github.com/kstovall1/hearth-nudges</span></div>
+</section>
+
+</body>
+</html>

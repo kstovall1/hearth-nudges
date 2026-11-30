@@ -74,6 +74,7 @@ flowchart LR
 | `console/` | The lifecycle console, a Databricks App (AppKit, React). `server/console/routes.ts` is its API, `config/queries/` its warehouse queries, `client/src/pages/` its pages |
 | `src/hearth_governance/` | Mask functions, the catalog grant and column tags, run by the `hearth-daily` job around the pipeline |
 | `docs/evidence/` | Run output committed as text: deploys, checks, pipeline runs |
+| `docs/submission.md`, `docs/deck/` | The submission form answers and the deck. Rebuild the PDF with headless Chrome `--print-to-pdf` from `deck.html` |
 | `README.md` | For reviewers. Business outcome first, then value, architecture with proof per layer, trade-offs, how AI was used, limits and how to run it |
 
 Decisions are recorded only in `docs/build-log.md`. Don't copy them elsewhere.
@@ -149,8 +150,8 @@ Internal details (workspace URL, resource IDs, FE Bar scoring and rules, interna
 
 ### Phase 4, narrative, evidence and first submit (11/17 to 11/23)
 - [x] README (11/18)
-- [ ] Deck (PDF)
-- [ ] Submission answers: business challenge, how Databricks addresses it, AI tools and trade-offs, outcomes and impact
+- [x] Deck (PDF) (11/30, `docs/deck/hearth-nudges-deck.pdf`, built from `deck.html`)
+- [x] Submission answers: business challenge, how Databricks addresses it, AI tools and trade-offs, outcomes and impact (11/30, `docs/submission.md`)
 - [ ] Upload a clean `git clone`, not this working folder. It also holds `CLAUDE.local.md`, `.local/denylist.txt`, `.databricks/` (the Genie space id) and build output
 - [ ] First submission by about 11/21
 

@@ -388,3 +388,19 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 **Prompts that shaped the work**
 - "What else do I need to do to complete the FE Bar? I think the Lakebase thing expired."
 - "Let's get started."
+
+## 2026-11-30 · Deck and submission answers
+
+**What happened**
+- Wrote the four submission answers in `docs/submission.md`, from the README's numbers.
+- Built the deck as one HTML file, `docs/deck/deck.html`, and printed it to `hearth-nudges-deck.pdf` with headless Chrome. It has 11 slides, covering the problem, who it's for, the solution, the six layers, results, value, trust, trade-offs, how AI was used, and limits. I checked every page as an image for overflow.
+
+**Decisions**
+
+| Decision | Choice | Why |
+|---|---|---|
+| Deck format | HTML printed to PDF, kept in the repo | The form needs a PDF, and the source stays reviewable and easy to change in git |
+| Deck order | Problem and value before architecture | The VP of Growth decides on outcomes. The architecture slide is for the Platform Engineering questions |
+
+**Prompts that shaped the work**
+- "I need to finish my FE Bar requirements today. What else do I need to do?"
