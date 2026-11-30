@@ -409,3 +409,24 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 **Prompts that shaped the work**
 - "I need to finish my FE Bar requirements today. What else do I need to do?"
 - "Why did you include a slide on how I used AI and other things in the presentation deck?" then "There is another questionnaire that has those questions so keep those on a separate sheet."
+
+## 2026-11-30 · Console fixes from the demo walkthrough
+
+**What happened**
+- Katie walked through the console for the roleplay and flagged two pages.
+- Member lookup. The live scoring box wasn't tied to the lookup, so it wasn't clear what it was for. Now a lookup that finds no one says the member isn't in tomorrow's plan, usually because they signed up today, and offers to score them live. The id carries into the scoring box, which has a member id field and names the member in its result. It also says that in production the app would send the first-day activity with the request.
+- Overview. The headline and chart titles were conclusions written into the code, like "New likes and match waiting bring back the most members", and the opt-out tile compared fixed dates around the blast change. The page title is now "Campaign overview", chart titles name what they show, and the tiles compare the last full week with the 4 weeks before it, so they move with each daily run. The page and the charts now say what the holdout and uplift mean.
+- Redeployed with `bundle deploy` and `bundle run console`, and checked the deployed bundle has the new text.
+- Corrected the deck's Platform Engineering slide. It said a new member "falls back to a live model endpoint", which read as if the notification service already does that. The console calls the endpoint today, and wiring it into the service is a rollout step.
+
+**Decisions**
+
+| Decision | Choice | Why |
+|---|---|---|
+| Dashboard titles | Name the metric, not the finding | The page updates daily. A finding in a title is only true for the data it was written against |
+| Opt-out tile | Last full week against the 4 full weeks before | A fixed before-and-after around one event stops meaning anything once the data moves on |
+
+**Prompts that shaped the work**
+- "There isn't even a member id input for the score brand new member."
+- "The overview tab reads like a static dashboard with takeaways statically coded into titles."
+- "What is a holdout? This isn't clear."

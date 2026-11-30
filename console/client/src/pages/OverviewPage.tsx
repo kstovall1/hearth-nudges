@@ -1,4 +1,4 @@
-// Overview: how push campaigns are doing, from the governed metric views. Headline first, then the evidence.
+// Overview: how push campaigns are doing, from the governed metric views. Every number comes from the latest data.
 import {
   BarChart,
   Card,
@@ -18,7 +18,6 @@ import { useMemo } from 'react';
 import { EmptyNote, ErrorNote, Loading, Source } from '../components/states';
 import { day, dec, int, label, pct, pts } from '../lib/format';
 
-const BLAST_CHANGE = '2026-10-01';
 const shortDay = (v: unknown) => day(v).replace(/, \d{4}$/, '');
 
 function Tile({ title, value, unit, delta, deltaGood, note }: {
@@ -51,17 +50,16 @@ export function OverviewPage() {
     const rows = weekly.data ?? [];
     if (rows.length < 4) return null;
     const full = rows.slice(1, -1); // the first and last weeks are partial
-    const before = full.filter((r) => String(r.week).slice(0, 10) < '2026-09-28');
-    const after = full.filter((r) => String(r.week).slice(0, 10) >= '2026-10-05');
-    const avg = (xs: typeof full, k: 'opt_outs' | 'pushes_per_active_member') =>
-      xs.reduce((s, r) => s + Number(r[k]), 0) / Math.max(xs.length, 1);
+    const last = full[full.length - 1];
+    const prior = full.slice(-5, -1); // the 4 full weeks before the last one
+    const base = full[Math.max(full.length - 5, 0)];
     return {
-      reachStart: Number(full[0].reachable_end),
       reachNow: Number(rows[rows.length - 1].reachable_end),
-      optBefore: avg(before, 'opt_outs'),
-      optAfter: avg(after, 'opt_outs'),
-      firstWeek: full[0].week,
-      lastWeek: rows[rows.length - 1].week,
+      reachBase: Number(base.reachable_end),
+      baseWeek: base.week,
+      optLast: Number(last.opt_outs),
+      optPrior: prior.reduce((t, r) => t + Number(r.opt_outs), 0) / Math.max(prior.length, 1),
+      lastWeek: last.week,
     };
   }, [weekly.data]);
 
@@ -69,10 +67,6 @@ export function OverviewPage() {
     () => (effects.data ?? []).reduce((s, r) => s + Number(r.extra_returns), 0),
     [effects.data],
   );
-  const topTwo = useMemo(() => {
-    const rows = [...(effects.data ?? [])].sort((a, b) => Number(b.extra_returns) - Number(a.extra_returns));
-    return rows.length >= 2 ? `${label(rows[0].nudge_type)} and ${label(rows[1].nudge_type)}` : null;
-  }, [effects.data]);
   const byType = useMemo(() => Object.fromEntries((blast.data ?? []).map((r) => [r.campaign_type, r])), [blast.data]);
   const through = fresh.data?.[0];
   const sourceNote = (view: string) =>
@@ -81,13 +75,11 @@ export function OverviewPage() {
   return (
     <div className="space-y-6 w-full max-w-7xl mx-auto">
       <div>
-        <h2 className="text-2xl font-bold text-foreground">
-          {summary
-            ? `Opt-outs ran ${dec(summary.optAfter / summary.optBefore, 1)}x higher after the blast tripled, and reach fell by ${int(summary.reachStart - summary.reachNow)} members, while the nudge test added ${int(extraTotal)} returns over its holdout`
-            : 'Campaign overview'}
-        </h2>
+        <h2 className="text-2xl font-bold text-foreground">Campaign overview</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          The blast went from weekly to three times a week on {day(BLAST_CHANGE)}. Uplift comes from the randomized nudge test against its holdout.
+          Push reach, opt-outs and nudge test results{through ? `, with data through ${day(through.decisions_through)}` : ''}.
+          The nudge test sends a random nudge to members who have been away, and holds back a random group, the holdout,
+          who get no push. Comparing the two shows what each push actually added.
         </p>
       </div>
 
@@ -99,14 +91,16 @@ export function OverviewPage() {
           ))
         ) : (
           <>
-            <Tile title="Reachable by push, latest week" value={int(summary.reachNow)} unit="members"
-              delta={`${int(summary.reachNow - summary.reachStart)} since the week of ${day(summary.firstWeek)}`} deltaGood={false}
+            <Tile title="Reachable by push" value={int(summary.reachNow)} unit="members"
+              delta={`${summary.reachNow >= summary.reachBase ? '+' : ''}${int(summary.reachNow - summary.reachBase)} since the week of ${day(summary.baseWeek)}`}
+              deltaGood={summary.reachNow >= summary.reachBase}
               note={sourceNote('reach_metrics')} />
-            <Tile title="Opt-outs per week, after the blast change" value={int(summary.optAfter)} unit="per week"
-              delta={`${dec(summary.optAfter / summary.optBefore, 1)}x the ${int(summary.optBefore)} per week before`} deltaGood={false}
-              note="Full weeks only, before 2026-09-28 against from 2026-10-05. reach_metrics" />
+            <Tile title={`Opt-outs, week of ${day(summary.lastWeek)}`} value={int(summary.optLast)} unit="members"
+              delta={`${dec(summary.optLast / Math.max(summary.optPrior, 1), 1)}x the 4-week average of ${int(summary.optPrior)}`}
+              deltaGood={summary.optLast <= summary.optPrior}
+              note="Last full week against the 4 full weeks before it. reach_metrics" />
             <Tile title="Extra returns from the nudge test" value={int(extraTotal)} unit="members"
-              delta="Came back because of a randomly assigned push, over the holdout" deltaGood
+              delta="Members who came back because of a push, beyond the holdout's return rate" deltaGood={extraTotal > 0}
               note={sourceNote('campaign_metrics, nudge test only,')} />
             <Tile title="Opt-outs per push, blast against test" value={pct(byType.blast?.opt_out_rate, 2)} unit="blast"
               delta={byType.nudge_test ? `${pct(byType.nudge_test.opt_out_rate, 2)} for the nudge test` : undefined}
@@ -118,7 +112,7 @@ export function OverviewPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>Opt-outs jumped when blast volume tripled</CardTitle>
+            <CardTitle>Opt-outs and blast pushes by week</CardTitle>
             <CardDescription>Per week, each on its own scale. The first and last weeks are partial.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -144,8 +138,11 @@ export function OverviewPage() {
 
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>{topTwo ? `${topTwo} bring back the most members` : 'Extra returns by nudge'}</CardTitle>
-            <CardDescription>Extra returns vs holdout by nudge, whole test. Negative means the push did harm.</CardDescription>
+            <CardTitle>Extra returns by nudge</CardTitle>
+            <CardDescription>
+              Members who came back within 72 hours because of the push, beyond the holdout&apos;s return rate. Whole test.
+              Negative means the push did harm.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {effects.loading && <Loading rows={6} />}
@@ -164,8 +161,11 @@ export function OverviewPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle>Each nudge against its holdout</CardTitle>
-            <CardDescription>Uplift is percentage points of 72-hour return rate.</CardDescription>
+            <CardTitle>Nudge test results</CardTitle>
+            <CardDescription>
+              Uplift is how many more percentage points of members came back within 72 hours with the push than without it
+              (the holdout).
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {effects.loading && <Loading />}
@@ -199,7 +199,7 @@ export function OverviewPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Lapse risk rises with age and is lower on paid plans</CardTitle>
+            <CardTitle>Lapse risk by age band and plan</CardTitle>
             <CardDescription>Members scored on {day(through?.scores_through)}, by age band and plan.</CardDescription>
           </CardHeader>
           <CardContent>
