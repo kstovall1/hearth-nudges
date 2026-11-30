@@ -155,7 +155,7 @@
     <div class="card stat"><div class="n" style="font-size:28pt">0 PII</div><div class="l">sent to the copy models or synced to Lakebase</div></div>
     <div class="card stat"><div class="n" style="font-size:28pt">No ETL</div><div class="l">to run. Delta syncs to Postgres, and the service connects with OAuth</div></div>
   </div>
-  <p class="note">The service reads one Postgres table by member ID. A brand-new member with no score yet falls back to a live model endpoint. Marketer approvals land in the same database and flow back to Delta every night.</p>
+  <p class="note">The service reads one Postgres table by member ID. A member who signed up today isn't in it yet, so the same model also runs as a live API that scores them in under a second. Marketer approvals land in the same database and flow back to Delta every night.</p>
   <div class="foot"><span>Hearth Nudges</span><span>docs/evidence/lakebase-serving.txt, full-run.txt</span></div>
 </section>
 
