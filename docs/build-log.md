@@ -443,3 +443,5 @@ How this build was made: what was decided, why, and where AI helped. This feeds 
 
 **Prompts that shaped the work**
 - "Review the entire talk track, deck to make sure they're useful and meet requirements and are aligned well. Then review the app entirely to make sure it meets requirements and is aligned with the presentation."
+- Katie chose to show the full build in the roleplay, following the lesson from other FE Bar builds. The talk track now has an 8-stop walkthrough in the order the data moves (pipeline, masked table and lineage, model registry, copy functions, daily job run, Lakebase synced table, metric view, repo), with a numbered list of tabs to open. It stays on Desktop, outside the repo, because the links hold workspace ids.
+- Removed "holdout" from the README and the submission answers. Both now explain Hearth's nudge experiment in plain words where it first comes up, and describe the one-market test as sending no push to a small random group and comparing.

@@ -16,6 +16,8 @@ Hearth is a dating app with 75,000 members. Its lifecycle team sends the same pu
 
 The blast also goes out at one time for everyone, which is 6:00 in the morning for a quarter of members. Segments arrive overnight by reverse ETL, so they're stale before a campaign goes out, and each segment query takes about a minute.
 
+Alongside the blast, Hearth runs a small nudge experiment. Members who have been away for 2 or more days get one nudge, picked at random, at a random hour, at most once every 3 days. A random 15% of them get no push at all. Comparing how many come back in each group shows what each nudge actually does. It shows some nudges bring members back, some do nothing, and some backfire, depending on who gets them.
+
 The VP of Growth needs more members back with fewer pushes. The Director of Platform Engineering needs the in-house notification service to read each decision fast, with PII protected.
 
 ## How does your Databricks solution address this challenge?
@@ -24,7 +26,7 @@ One daily job decides, for every member, whether to nudge, which nudge, when, an
 
 - Lakeflow. An SDP pipeline ingests five raw feeds with Auto Loader. Expectations drop or quarantine bad rows, and gold builds member features, lapse labels, nudge outcomes and KPIs.
 - Unity Catalog. Column masks hide names, contact details, gender and orientation from everyone outside a PII group. Tags mark every sensitive column, and marketing's grants are in the bundle.
-- ML. A model predicts who goes inactive in the next 7 days, tracked in MLflow and registered in Unity Catalog behind a promotion gate. Rules built on Hearth's randomized test pick the nudge and send hour. A serving endpoint scores brand-new members live.
+- ML. A model predicts who goes inactive in the next 7 days, tracked in MLflow and registered in Unity Catalog behind a promotion gate. Rules built on what Hearth's nudge experiment measured pick the nudge and send hour. A serving endpoint scores brand-new members live.
 - GenAI. Claude Haiku writes each message through ai_query, from nudge facts only. OpenJev checks it through ai_decide for personal information, sensitive traits, false claims, pressure and tone. Nothing unchecked is sent.
 - Lakebase. The next action and member segments sync from Delta to Postgres after each run. The console writes approvals and pauses to Lakebase, and the daily job copies them back to Delta.
 - Genie Agent. "Hearth Campaigns" answers questions like "Which nudges brought back the most members last week?" from four metric views, so every KPI is defined once.
@@ -53,7 +55,7 @@ Trade-offs, each explained in the README.
 - Lakebase over a cache. The next action stays a governed table, answers in single-digit milliseconds, and takes the console's writes in the same database.
 - Batch scoring over calling the endpoint at send time. The decision needs the whole day's data. The endpoint covers new members with no batch score.
 - SDP over Jobs for ingestion, for incremental loads, expectations and lineage without hand-written plumbing.
-- Rules before an uplift model. Rules on the randomized test are easy to explain and already reach 88% of the best possible result.
+- Rules before an uplift model. Rules built on the nudge experiment are easy to explain and already reach 88% of the best possible result.
 - Batch copy over live copy, so every message is checked before it can reach Lakebase.
 - A synced table over writing to Lakebase directly, so Delta stays the one source of truth for Genie and the backtest.
 - Value of reach as a business dial. One opt-out is weighed as 2 comebacks, an estimate Hearth would set, and it's a job parameter.
@@ -67,7 +69,7 @@ On held-out days, with rules learned only from earlier data, the new approach be
 
 For marketers, a segment comes back in 5 to 42 ms instead of about a minute. The notification service reads a member's next action in 3.1 ms at p50 from the same region. The whole daily flow, raw files to Lakebase, runs in 11.3 minutes.
 
-Value, as estimates with the assumptions named in the README. About $10,000 a month in retained revenue at Hearth's size (1% of extra comebacks become paying, at $35.55 a month, kept 3 months), 4,400 members a month kept reachable, and 75,000 fewer pushes a month. It costs about $525 a month at list price to run, mostly the always-on console. The data is synthetic, so the next step with a real customer is a live holdout to measure the lift in production.
+Value, as estimates with the assumptions named in the README. About $10,000 a month in retained revenue at Hearth's size (1% of extra comebacks become paying, at $35.55 a month, kept 3 months), 4,400 members a month kept reachable, and 75,000 fewer pushes a month. It costs about $525 a month at list price to run, mostly the always-on console. The data is synthetic, so the next step with a real customer is to turn it on in one market, send no push to a small random group there, and compare how many come back in each group.
 
 ## GitHub repo link
 
